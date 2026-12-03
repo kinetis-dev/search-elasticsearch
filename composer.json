@@ -18,12 +18,12 @@
         "psr/http-client": "^1.0.3"
     },
     "require-dev": {
-        "infection/infection": "^0.35.0",
+        "infection/infection": "^0.35.15",
         "kinetis/revolt-http-client": "dev-main",
         "neuron-core/neuron-ai": "^4.1.28",
         "phpstan/phpstan": "^2.2.8",
         "phpunit/phpunit": "^13.3.3",
-        "vimeo/psalm": "^7.0"
+        "vimeo/psalm": "^7.24.1"
     },
     "autoload": {
         "psr-4": {
