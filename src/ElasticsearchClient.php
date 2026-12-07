@@ -30,8 +30,8 @@ use LogicException;
  *
  * The wrapped client stays available: kinetis/search-elasticsearch binds
  * Elastic\Elasticsearch\Client too, and an application that needs
- * anything outside these five calls — ES|QL, index management, the bulk
- * helper — injects that instead.
+ * anything outside these five calls (ES|QL, index management, the bulk
+ * helper) injects that instead.
  */
 final readonly class ElasticsearchClient extends AbstractSearchClient
 {

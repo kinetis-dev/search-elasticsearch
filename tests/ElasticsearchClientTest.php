@@ -263,8 +263,8 @@ final class ElasticsearchClientTest extends TestCase
 
     /**
      * Through the package's own factory, so these run against the client
-     * the package actually ships — origin policy, node pool and pinned
-     * retries included — rather than a builder chain assembled here.
+     * the package actually ships (origin policy, node pool and pinned
+     * retries included) rather than a builder chain assembled here.
      */
     private function clientOver(MockHttpClient $transport): ElasticsearchClient
     {

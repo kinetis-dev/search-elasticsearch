@@ -79,7 +79,7 @@ final class ElasticsearchClientFactoryTest extends TestCase
     /**
      * ClientBuilder arms one retry by default, and
      * Elastic\Transport\Transport re-sends on PSR-18's
-     * NetworkExceptionInterface — which would replay an index or bulk
+     * NetworkExceptionInterface, which would replay an index or bulk
      * request whose dispatch outcome is unknown. ClientBuilder::build()
      * cannot express zero, so the built transport carries it.
      */
@@ -121,7 +121,7 @@ final class ElasticsearchClientFactoryTest extends TestCase
     /**
      * Elasticsearch's default node pool would mark this client's one node
      * dead on the first failure and never revive it, ending every later
-     * search through that client — the rest of the worker's life, for one
+     * search through that client: the rest of the worker's life, for one
      * built outside the container and kept.
      */
     public function test_a_failed_request_does_not_take_the_cluster_out_of_service(): void

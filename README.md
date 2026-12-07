@@ -27,7 +27,7 @@ Builds a real `Elastic\Elasticsearch\Client` (from
 over [`kinetis/search`](https://github.com/kinetis-dev/search)'s
 Revolt-native HTTP transport instead of the blocking cURL client the
 builder would otherwise discover. The returned object is the real,
-un-wrapped client — nothing Kinetis-specific sits on top of it.
+un-wrapped client; nothing Kinetis-specific sits on top of it.
 
 Each call is one wire attempt against one origin, bounded by one deadline
 and one response size, following no redirect and **making no retry**:
@@ -57,8 +57,8 @@ Installing this package auto-registers, via `extra.kinetis`:
   last request and response it saw, so one client per worker would hold
   one request's documents until the next search displaced them. The
   transport that owns the connection pool is built once during
-  registration — opening no connection, so unusable configuration fails
-  at boot rather than on the first search — and each resolution gets its
+  registration (opening no connection, so unusable configuration fails
+  at boot rather than on the first search), and each resolution gets its
   own client over it. An application's own `bootstrap.php` runs
   afterwards and can replace either binding.
 
@@ -76,13 +76,13 @@ this engine's prefix. What this package adds:
 
 | Key | Default | Purpose |
 |---|---|---|
-| `SEARCH_ELASTICSEARCH_API_KEY` | — | An API key — the `encoded` value the cluster hands out, or the secret alongside the id below. Travels as an `Authorization: ApiKey` header, never in the URL. |
-| `SEARCH_ELASTICSEARCH_API_KEY_ID` | — | The key's id, when it is held separately from its secret. |
+| `SEARCH_ELASTICSEARCH_API_KEY` | none | An API key: the `encoded` value the cluster hands out, or the secret alongside the id below. Travels as an `Authorization: ApiKey` header, never in the URL. |
+| `SEARCH_ELASTICSEARCH_API_KEY_ID` | none | The key's id, when it is held separately from its secret. |
 
 An API key and `SEARCH_ELASTICSEARCH_USERNAME` together are refused while
 the client is built: they are two credentials for one request.
 
-Every key is scoped — `SEARCH_ELASTICSEARCH_HOST` + `logs` →
+Every key is scoped: `SEARCH_ELASTICSEARCH_HOST` + `logs` →
 `SEARCH_LOGS_ELASTICSEARCH_HOST`. Full reference:
 [kinetis.dev/docs/search-engines.html](https://kinetis.dev/docs/search-engines.html).
 
@@ -111,4 +111,4 @@ Full documentation:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

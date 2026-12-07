@@ -96,7 +96,7 @@ check('SearchClient::bulk() applied the operations that could apply', ($search->
 check('SearchClient::bulk() merged the partial update', ($search->get($neutralIndex, 'a')['_source']['category'] ?? '') === 'updated');
 check('deleting an absent document is not a bulk error', $bulk['errors'] === false);
 
-// A rejected operation, on the other hand, is reported inside a 200 —
+// A rejected operation, on the other hand, is reported inside a 200,
 // the whole reason bulk() answers rather than throws.
 $conflicted = $search->bulk([BulkOperation::create($neutralIndex, 'a', ['title' => 'Duplicate'])], refresh: true);
 check('SearchClient::bulk() reports a rejected operation inside a 200', $conflicted['errors'] === true);
@@ -107,7 +107,7 @@ check('SearchClient::delete() answers false for one that was not there', !$searc
 
 // Conditional writes against the real engine: the fence an at-least-once
 // projection needs, and the conflict vocabulary a stale delivery meets.
-// Nothing here retries — a refused write is the answer.
+// Nothing here retries; a refused write is the answer.
 $search->index($neutralIndex, 'fenced', ['revision' => 7], refresh: true, condition: WriteCondition::external(7));
 
 $duplicate = $search->index(

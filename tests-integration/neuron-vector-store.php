@@ -69,8 +69,8 @@ function ids(iterable $documents): array
 // Runs $call in a Fiber while a zero-interval repeat timer counts event
 // loop turns, and answers the result with the turns counted between the
 // call's start and its return inside that Fiber. A call that suspends on
-// I/O lets the loop turn at least once; a call that never suspends — a
-// blocking handler under the store or the SDK — returns with zero turns,
+// I/O lets the loop turn at least once; a call that never suspends (a
+// blocking handler under the store or the SDK) returns with zero turns,
 // however long it took.
 $ticks = 0;
 $timer = EventLoop::repeat(0, static function () use (&$ticks): void {

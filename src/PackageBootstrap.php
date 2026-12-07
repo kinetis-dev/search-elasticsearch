@@ -20,7 +20,7 @@ use Psr\Container\ContainerInterface;
  *
  * The concrete client is the binding id because
  * Elastic\Elasticsearch\ClientInterface carries only the transport and
- * mode accessors — none of search(), index() or get(), which the final
+ * mode accessors, none of search(), index() or get(), which the final
  * Client picks up from its endpoint traits.
  *
  * Neither binding is shared. Elastic\Transport\Transport keeps the last
@@ -37,7 +37,7 @@ use Psr\Container\ContainerInterface;
  * a controller or job resolved per request lets its client go with the
  * request. A service that is itself worker-lifetime and injects the
  * client once keeps that one alive, and with it the last request it
- * made — such a service resolves a client per operation instead, or
+ * made. Such a service resolves a client per operation instead, or
  * builds one through {@see ElasticsearchClientFactory::over()}.
  *
  * The transport is built here, and the credentials checked with it, so a

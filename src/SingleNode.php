@@ -13,13 +13,13 @@ use Elastic\Transport\NodePool\NodePoolInterface;
  *
  * Elasticsearch's default pool exists to rotate over several nodes and
  * to stop sending to one that failed. This client has one node and no
- * failover — a multi-node cluster belongs behind a load balancer — so
+ * failover (a multi-node cluster belongs behind a load balancer), so
  * that bookkeeping has nothing to choose between, and carrying it is
  * what breaks a client: Elastic\Transport\Transport marks the node it
  * failed on dead, SimpleNodePool's default NoResurrect strategy never
  * revives it, and every later request through that client answers
  * NoNodeAvailableException. One dropped connection would end searching
- * for as long as the client lives — the whole worker, for a client built
+ * for as long as the client lives: the whole worker, for a client built
  * outside the container and kept.
  *
  * Keeping the node alive also keeps the failure legible: the transport
@@ -49,9 +49,9 @@ final class SingleNode implements NodePoolInterface
     /**
      * Ignored: the origin arrived through the constructor, and this pool
      * has nothing to select between. ClientBuilder is still given the
-     * same origin, because it reads its own host list for something else
-     * — an `.elastic.cloud` host is what turns on the serverless API
-     * version header — so the two are one value passed to two readers
+     * same origin, because it reads its own host list for something else:
+     * an `.elastic.cloud` host is what turns on the serverless API
+     * version header. So the two are one value passed to two readers
      * rather than a copy that goes unused.
      *
      * @param string[] $hosts
