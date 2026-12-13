@@ -20,10 +20,10 @@
     "require-dev": {
         "infection/infection": "^0.35.15",
         "kinetis/revolt-http-client": "dev-main",
-        "neuron-core/neuron-ai": "^4.1.28",
+        "neuron-core/neuron-ai": "^4.1.32",
         "phpstan/phpstan": "^2.4.0",
-        "phpunit/phpunit": "^13.5.1",
-        "vimeo/psalm": "^7.35.0"
+        "phpunit/phpunit": "^13.5.2",
+        "vimeo/psalm": "^7.38.0"
     },
     "autoload": {
         "psr-4": {
