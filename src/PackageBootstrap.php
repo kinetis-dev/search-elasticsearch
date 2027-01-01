@@ -67,8 +67,12 @@ final readonly class PackageBootstrap implements PackageBootstrapInterface
         );
         $app->bind(
             SearchClient::class,
-            static fn (ContainerInterface $container): SearchClient
-                => new ElasticsearchClient($container->get(Client::class)),
+            static function (ContainerInterface $container): SearchClient {
+                /** @var Client $client */
+                $client = $container->get(Client::class);
+
+                return new ElasticsearchClient($client);
+            },
             shared: false,
         );
     }
